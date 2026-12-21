@@ -32,6 +32,15 @@ export class ScoresService {
     return this.getData(sport, league, dateStr); // Call getData with sport and league values
   }
 
+  getNfl(week?: number | null): Observable<any> {
+    let apiUrl = `${this.scoreboardApiUrl}/football/nfl/scoreboard`;
+    if (week) {
+      apiUrl += `?week=${week}`;
+    }
+
+    return this.http.get<any>(apiUrl);
+  }
+
   private getData(sport: string, league: string, dateStr?: string): Observable<any> { // Replace 'any' with a specific interface if known
     let apiUrl = `${this.scoreboardApiUrl}/${sport}/${league}/scoreboard`;
     if (dateStr) {

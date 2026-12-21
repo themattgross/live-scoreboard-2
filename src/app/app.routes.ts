@@ -7,6 +7,9 @@ import { UflComponent } from './ufl/ufl.component';
 import { MlsComponent } from './mls/mls.component';
 import { MlsScoresComponent } from './mls/mls-scores/mls-scores.component';
 import { MlsTableComponent } from './mls/mls-table/mls-table.component';
+import { NflComponent } from './nfl/nfl.component';
+import { NflScoresComponent } from './nfl/nfl-scores/nfl-scores.component';
+import { NflStandingsComponent } from './nfl/nfl-standings/nfl-standings.component';
 
 export const routes: Routes = [
     { path: '', component: HomeComponent },
@@ -25,6 +28,14 @@ export const routes: Routes = [
         children: [
             { path: '', component: MlsScoresComponent },
             { path: 'table', component: MlsTableComponent }
+          ]
+    },
+    {
+        path: 'nfl',
+        component: NflComponent,
+        children: [
+            { path: '', component: NflScoresComponent },
+            { path: 'standings', component: NflStandingsComponent }
           ]
     },
 ];

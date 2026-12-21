@@ -1,0 +1,62 @@
+<div class="container my-4" *ngIf="scoreboardData$ | async as data; else loading">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h2 class="mb-0">NFL Scores</h2>
+
+    <div class="d-flex align-items-center gap-2">
+      <label for="nfl-week-select" class="form-label mb-0 fw-semibold">Week:</label>
+      <select id="nfl-week-select" class="form-select form-select-sm w-auto" [ngModel]="selectedWeek"
+        (ngModelChange)="onWeekChange($event)">
+        <option *ngFor="let week of weeks" [value]="week">Week {{ week }}</option>
+      </select>
+    </div>
+  </div>
+
+  <p><small>Data refreshes automatically every minute.</small></p>
+
+  <div *ngIf="data.events?.length; else noGames" class="row g-3">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let event of data.events; trackBy: trackByEventId">
+      <div class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center small text-muted">
+          <span>{{ event.date | date:'EEE, MMM d, h:mm a' }}</span>
+          <span *ngIf="event.status?.type?.state === 'in'" class="d-flex align-items-center gap-1">
+            <span class="badge bg-danger">LIVE</span>
+            <span class="fw-semibold text-dark" *ngIf="event.status?.period">
+              Q{{ event.status.period }} {{ event.status.displayClock }}
+            </span>
+          </span>
+          <span *ngIf="event.status?.type?.state === 'post'">{{ event.status?.type?.shortDetail }}</span>
+        </div>
+        <div class="card-body">
+          <div *ngFor="let competitor of getOrderedCompetitors(event)"
+            class="d-flex justify-content-between align-items-center py-1" [class.fw-bold]="competitor.winner">
+            <div class="d-flex align-items-center gap-2">
+              <img *ngIf="competitor.team?.logo" [src]="competitor.team.logo" [alt]="competitor.team.abbreviation"
+                width="24" height="24" />
+              <span>{{ competitor.team?.displayName }}</span>
+              <small class="text-muted" *ngIf="competitor.records?.[0]?.summary">
+                ({{ competitor.records[0].summary }})
+              </small>
+              <span
+                *ngIf="event.status?.type?.state === 'in' && event.competitions?.[0]?.situation?.possession === competitor.team?.id"
+                class="football-icon" title="Possession"></span>
+            </div>
+            <span class="fs-5">{{ competitor.score ?? '-' }}</span>
+          </div>
+        </div>
+        <div *ngIf="event?.competitions?.[0]?.notes?.[0]?.headline" class="card-footer" style="font-size: smaller;">
+          {{ event?.competitions?.[0]?.notes?.[0]?.headline }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noGames>
+    <p class="text-muted">No NFL games scheduled for this week.</p>
+  </ng-template>
+</div>
+
+<ng-template #loading>
+  <div class="container my-4">
+    <p class="text-muted">Loading NFL scores...</p>
+  </div>
+</ng-template>

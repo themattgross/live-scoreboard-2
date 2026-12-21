@@ -1,0 +1,22 @@
+.football-icon {
+  display: inline-block;
+  width: 14px;
+  height: 9px;
+  background-color: #8b4513;
+  border: 1px solid #5a2d0c;
+  border-radius: 50%;
+  position: relative;
+  transform: rotate(-20deg);
+  flex-shrink: 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    right: 3px;
+    height: 1px;
+    background-color: #fff;
+    transform: translateY(-50%);
+  }
+}
