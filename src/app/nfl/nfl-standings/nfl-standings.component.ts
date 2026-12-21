@@ -4,11 +4,10 @@ import { StandingsService } from '../../standings.service';
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'app-nfl-standings',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './nfl-standings.component.html',
-  styleUrl: './nfl-standings.component.scss'
+    selector: 'app-nfl-standings',
+    imports: [CommonModule],
+    templateUrl: './nfl-standings.component.html',
+    styleUrl: './nfl-standings.component.scss'
 })
 export class NflStandingsComponent implements OnInit {
   standings$!: Observable<any>;

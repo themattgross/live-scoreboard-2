@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'app-nfl',
-  standalone: true,
-  imports: [CommonModule, RouterOutlet],
-  templateUrl: './nfl.component.html',
-  styleUrl: './nfl.component.scss'
+    selector: 'app-nfl',
+    imports: [RouterOutlet],
+    templateUrl: './nfl.component.html',
+    styleUrl: './nfl.component.scss'
 })
 export class NflComponent {
 

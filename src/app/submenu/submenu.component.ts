@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router, NavigationEnd, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  selector: 'app-submenu',
-  standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
-  templateUrl: './submenu.component.html',
-  styleUrl: './submenu.component.scss'
+    selector: 'app-submenu',
+    imports: [RouterOutlet, RouterLink, RouterLinkActive],
+    templateUrl: './submenu.component.html',
+    styleUrl: './submenu.component.scss'
 })
 export class SubmenuComponent implements OnInit {
 

@@ -12,100 +12,116 @@
 
   <div class="tab-content" id="standingsTabsContent">
     <div class="tab-pane fade show active" id="division-tab-pane" role="tabpanel" aria-labelledby="division-tab" tabindex="0">
-      <div *ngIf="standings$ | async as standings">
-        <div *ngFor="let league of standings?.children" class="mb-5">
-          <h3 class="mb-3">{{ league.name }}</h3>
-          <div class="row g-4">
-            <div *ngFor="let division of league?.children" class="col-12 col-lg-6">
-              <div class="card shadow-sm">
-                <div class="card-header fw-semibold">
-                  {{ division.shortName }}
-                </div>
-                <div class="table-responsive">
-                  <table class="table table-sm table-hover mb-0 align-middle">
-                    <thead class="table-light">
-                      <tr>
-                        <th>Team</th>
-                        <th class="text-center">W</th>
-                        <th class="text-center">L</th>
-                        <th class="text-center">PCT</th>
-                        <th class="text-center">GB</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let entry of division?.standings?.entries">
-                        <td>
-                          <div class="d-flex align-items-center gap-2">
-                            <img
-                              *ngIf="entry.team?.logos?.[0]?.href"
-                              [src]="entry.team.logos[0].href"
-                              [alt]="entry.team.abbreviation"
-                              width="20"
-                              height="20"
-                            />
-                            <span>{{ entry.team.displayName }}</span>
-                          </div>
-                        </td>
-                        <td class="text-center">{{ entry.stats[18].displayValue }}</td>
-                        <td class="text-center">{{ entry.stats[9].displayValue }}</td>
-                        <td class="text-center">{{ entry.stats[17].displayValue }}</td>
-                        <td class="text-center">{{ entry.stats[6].displayValue }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+      @if (standings$ | async; as standings) {
+        <div>
+          @for (league of standings?.children; track league) {
+            <div class="mb-5">
+              <h3 class="mb-3">{{ league.name }}</h3>
+              <div class="row g-4">
+                @for (division of league?.children; track division) {
+                  <div class="col-12 col-lg-6">
+                    <div class="card shadow-sm">
+                      <div class="card-header fw-semibold">
+                        {{ division.shortName }}
+                      </div>
+                      <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0 align-middle">
+                          <thead class="table-light">
+                            <tr>
+                              <th>Team</th>
+                              <th class="text-center">W</th>
+                              <th class="text-center">L</th>
+                              <th class="text-center">PCT</th>
+                              <th class="text-center">GB</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (entry of division?.standings?.entries; track entry) {
+                              <tr>
+                                <td>
+                                  <div class="d-flex align-items-center gap-2">
+                                    @if (entry.team?.logos?.[0]?.href) {
+                                      <img
+                                        [src]="entry.team.logos[0].href"
+                                        [alt]="entry.team.abbreviation"
+                                        width="20"
+                                        height="20"
+                                        />
+                                    }
+                                    <span>{{ entry.team.displayName }}</span>
+                                  </div>
+                                </td>
+                                <td class="text-center">{{ entry.stats[18].displayValue }}</td>
+                                <td class="text-center">{{ entry.stats[9].displayValue }}</td>
+                                <td class="text-center">{{ entry.stats[17].displayValue }}</td>
+                                <td class="text-center">{{ entry.stats[6].displayValue }}</td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                }
               </div>
             </div>
-          </div>
+          }
         </div>
-      </div>
+      }
     </div>
 
     <div class="tab-pane fade" id="wildcard-tab-pane" role="tabpanel" aria-labelledby="wildcard-tab" tabindex="0">
-      <div *ngIf="wildcardStandings$ | async as wildcardStandings">
-        <div class="row g-4">
-          <div *ngFor="let league of wildcardStandings.children" class="col-12 col-lg-6">
-            <div class="card shadow-sm">
-              <div class="card-header fw-semibold">
-                {{ league.name }}
+      @if (wildcardStandings$ | async; as wildcardStandings) {
+        <div>
+          <div class="row g-4">
+            @for (league of wildcardStandings.children; track league) {
+              <div class="col-12 col-lg-6">
+                <div class="card shadow-sm">
+                  <div class="card-header fw-semibold">
+                    {{ league.name }}
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-sm table-hover mb-0 align-middle">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Team</th>
+                          <th class="text-center">W</th>
+                          <th class="text-center">L</th>
+                          <th class="text-center">PCT</th>
+                          <th class="text-center">GB</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (entry of league?.standings?.entries; track entry) {
+                          <tr>
+                            <td>
+                              <div class="d-flex align-items-center gap-2">
+                                @if (entry.team?.logos?.[0]?.href) {
+                                  <img
+                                    [src]="entry.team.logos[0].href"
+                                    [alt]="entry.team.abbreviation"
+                                    width="20"
+                                    height="20"
+                                    />
+                                }
+                                <span>{{ entry.team.displayName }}</span>
+                              </div>
+                            </td>
+                            <td class="text-center">{{ entry.stats[18].displayValue }}</td>
+                            <td class="text-center">{{ entry.stats[9].displayValue }}</td>
+                            <td class="text-center">{{ entry.stats[17].displayValue }}</td>
+                            <td class="text-center">{{ entry.stats[6].displayValue }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
-              <div class="table-responsive">
-                <table class="table table-sm table-hover mb-0 align-middle">
-                  <thead class="table-light">
-                    <tr>
-                      <th>Team</th>
-                      <th class="text-center">W</th>
-                      <th class="text-center">L</th>
-                      <th class="text-center">PCT</th>
-                      <th class="text-center">GB</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngFor="let entry of league?.standings?.entries">
-                      <td>
-                        <div class="d-flex align-items-center gap-2">
-                          <img
-                            *ngIf="entry.team?.logos?.[0]?.href"
-                            [src]="entry.team.logos[0].href"
-                            [alt]="entry.team.abbreviation"
-                            width="20"
-                            height="20"
-                          />
-                          <span>{{ entry.team.displayName }}</span>
-                        </div>
-                      </td>
-                      <td class="text-center">{{ entry.stats[18].displayValue }}</td>
-                      <td class="text-center">{{ entry.stats[9].displayValue }}</td>
-                      <td class="text-center">{{ entry.stats[17].displayValue }}</td>
-                      <td class="text-center">{{ entry.stats[6].displayValue }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            }
           </div>
         </div>
-      </div>
+      }
     </div>
   </div>
 </div>

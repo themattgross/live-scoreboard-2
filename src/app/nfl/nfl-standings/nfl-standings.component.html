@@ -1,12 +1,13 @@
-<div class="container my-4" *ngIf="standings$ | async as data; else loading">
+@if (standings$ | async; as data) {
+<div class="container my-4">
   <h2 class="mb-4">NFL Standings</h2>
-
-  <div *ngFor="let conference of data.children" class="mb-5">
+  @for (conference of data.children; track conference) {
+  <div class="mb-5">
     <h3 class="mb-3">{{ conference.name }}</h3>
-
     <div class="row g-4">
-      <div class="col-12 col-lg-6" *ngFor="let division of conference.children">
-        <div class="card shadow-sm">
+      @for (division of conference.children; track division) {
+      <div class="col-12 col-lg-6">
+        <div class="card">
           <div class="card-header fw-semibold">
             {{ division.name }}
           </div>
@@ -24,16 +25,13 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let entry of getSortedEntries(division)">
+                @for (entry of getSortedEntries(division); track entry) {
+                <tr>
                   <td>
                     <div class="d-flex align-items-center gap-2">
-                      <img
-                        *ngIf="entry.team?.logos?.[0]?.href"
-                        [src]="entry.team.logos[0].href"
-                        [alt]="entry.team.abbreviation"
-                        width="20"
-                        height="20"
-                      />
+                      @if (entry.team?.logos?.[0]?.href) {
+                      <img [src]="entry.team.logos[0].href" [alt]="entry.team.abbreviation" width="20" height="20" />
+                      }
                       <span>{{ entry.team?.displayName }}</span>
                     </div>
                   </td>
@@ -44,17 +42,19 @@
                   <td class="text-center">{{ getStat(entry, 'pointsFor') }}</td>
                   <td class="text-center">{{ getStat(entry, 'pointsAgainst') }}</td>
                 </tr>
+                }
               </tbody>
             </table>
           </div>
         </div>
       </div>
+      }
     </div>
   </div>
+  }
 </div>
-
-<ng-template #loading>
-  <div class="container my-4">
-    <p class="text-muted">Loading NFL standings...</p>
-  </div>
-</ng-template>
+} @else {
+<div class="container my-4">
+  <p class="text-muted">Loading NFL standings...</p>
+</div>
+}

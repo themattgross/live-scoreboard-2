@@ -5,11 +5,10 @@ import { Observable, interval, Subscription } from 'rxjs';
 import { switchMap, startWith, tap } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-ufl',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './ufl.component.html',
-  styleUrls: ['./ufl.component.scss']
+    selector: 'app-ufl',
+    imports: [CommonModule],
+    templateUrl: './ufl.component.html',
+    styleUrls: ['./ufl.component.scss']
 })
 export class UflComponent implements OnInit, OnDestroy {
   scoreboardData$!: Observable<any>;

@@ -6,11 +6,10 @@ import { Observable, Subscription } from 'rxjs';
 //interface here
 
 @Component({
-  selector: 'app-mlb-standings',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './mlb-standings.component.html',
-  styleUrl: './mlb-standings.component.scss'
+    selector: 'app-mlb-standings',
+    imports: [CommonModule],
+    templateUrl: './mlb-standings.component.html',
+    styleUrl: './mlb-standings.component.scss'
 })
 export class MlbStandingsComponent implements OnInit, OnDestroy {
 

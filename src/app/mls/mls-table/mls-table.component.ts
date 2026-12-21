@@ -4,11 +4,10 @@ import { CommonModule } from '@angular/common';
 import { Observable, Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-mls-table',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './mls-table.component.html',
-  styleUrl: './mls-table.component.scss'
+    selector: 'app-mls-table',
+    imports: [CommonModule],
+    templateUrl: './mls-table.component.html',
+    styleUrl: './mls-table.component.scss'
 })
 export class MlsTableComponent implements OnInit, OnDestroy {
   standings$!: Observable<any>;

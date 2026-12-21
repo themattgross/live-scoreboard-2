@@ -6,11 +6,10 @@ import { BehaviorSubject, Observable, combineLatest, interval } from 'rxjs';
 import { switchMap, startWith, tap } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-nfl-scores',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './nfl-scores.component.html',
-  styleUrl: './nfl-scores.component.scss'
+    selector: 'app-nfl-scores',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './nfl-scores.component.html',
+    styleUrl: './nfl-scores.component.scss'
 })
 export class NflScoresComponent implements OnInit {
   scoreboardData$!: Observable<any>;

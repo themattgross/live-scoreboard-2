@@ -5,11 +5,10 @@ import { Observable, interval, Subscription, BehaviorSubject, of } from 'rxjs';
 import { switchMap, startWith, tap } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-mlb-scores',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './mlb-scores.component.html',
-  styleUrl: './mlb-scores.component.scss'
+    selector: 'app-mlb-scores',
+    imports: [CommonModule],
+    templateUrl: './mlb-scores.component.html',
+    styleUrl: './mlb-scores.component.scss'
 })
 export class MlbScoresComponent implements OnInit, OnDestroy {
   scoreboardData$!: Observable<any>;
