@@ -54,7 +54,9 @@
                         class="football-icon" title="Possession"></span>
                       }
                     </div>
-                    <span class="fs-5">{{ competitor.score ?? '-' }}</span>
+                    @if (event.status?.type?.state !== 'pre') {
+                      <span class="fs-5">{{ competitor.score ?? '-' }}</span>
+                    }
                   </div>
                 }
               </div>
