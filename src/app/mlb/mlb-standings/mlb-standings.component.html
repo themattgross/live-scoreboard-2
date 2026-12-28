@@ -39,7 +39,7 @@
                       </tr>
                     </thead>
                     <tbody>
-                      @for (entry of division?.standings?.entries; track entry) {
+                      @for (entry of getSortedEntries(division); track entry) {
                       <tr>
                         <td>
                           <div class="d-flex align-items-center gap-2">
@@ -50,10 +50,10 @@
                             <span>{{ entry.team.displayName }}</span>
                           </div>
                         </td>
-                        <td class="text-center">{{ entry.stats[18].displayValue }}</td>
-                        <td class="text-center">{{ entry.stats[9].displayValue }}</td>
-                        <td class="text-center">{{ entry.stats[17].displayValue }}</td>
-                        <td class="text-center">{{ entry.stats[6].displayValue }}</td>
+                        <td class="text-center">{{ getStat(entry, 'wins') }}</td>
+                        <td class="text-center">{{ getStat(entry, 'losses') }}</td>
+                        <td class="text-center">{{ getStat(entry, 'winPercent') }}</td>
+                        <td class="text-center">{{ getStat(entry, 'gamesBehind') }}</td>
                       </tr>
                       }
                     </tbody>
@@ -75,7 +75,7 @@
         <div class="row g-4">
           @for (league of wildcardStandings.children; track league) {
           <div class="col-12 col-lg-6">
-            <div class="card shadow-sm">
+            <div class="card">
               <div class="card-header fw-semibold">
                 {{ league.name }}
               </div>
@@ -91,7 +91,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    @for (entry of league?.standings?.entries; track entry) {
+                    @for (entry of getSortedEntries(league); track entry) {
                     <tr>
                       <td>
                         <div class="d-flex align-items-center gap-2">
@@ -102,10 +102,10 @@
                           <span>{{ entry.team.displayName }}</span>
                         </div>
                       </td>
-                      <td class="text-center">{{ entry.stats[18].displayValue }}</td>
-                      <td class="text-center">{{ entry.stats[9].displayValue }}</td>
-                      <td class="text-center">{{ entry.stats[17].displayValue }}</td>
-                      <td class="text-center">{{ entry.stats[6].displayValue }}</td>
+                      <td class="text-center">{{ getStat(entry, 'wins') }}</td>
+                      <td class="text-center">{{ getStat(entry, 'losses') }}</td>
+                      <td class="text-center">{{ getStat(entry, 'winPercent') }}</td>
+                      <td class="text-center">{{ getStat(entry, 'gamesBehind') }}</td>
                     </tr>
                     }
                   </tbody>
