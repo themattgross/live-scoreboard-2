@@ -41,6 +41,10 @@ export class ScoresService {
     return this.http.get<any>(apiUrl);
   }
 
+  getTeams(sport: string, league: string): Observable<any> {
+    return this.http.get<any>(`${this.scoreboardApiUrl}/${sport}/${league}/teams?limit=100`);
+  }
+
   private getData(sport: string, league: string, dateStr?: string): Observable<any> { // Replace 'any' with a specific interface if known
     let apiUrl = `${this.scoreboardApiUrl}/${sport}/${league}/scoreboard`;
     if (dateStr) {

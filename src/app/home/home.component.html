@@ -1,1 +1,130 @@
-<p>home works!</p>
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">My Favorite Teams</h2>
+        <button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-2" data-bs-toggle="modal"
+            data-bs-target="#favoritesModal" (click)="openSettings()" title="Favorite Teams Settings">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"
+                aria-hidden="true">
+                <path
+                    d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0" />
+                <path
+                    d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z" />
+            </svg>
+            <span>Settings</span>
+        </button>
+    </div>
+
+    @if ((hasAnyFavorites$ | async) === false) {
+    <div class="alert alert-light border text-center py-4">
+        <p class="mb-2">You haven't selected any favorite teams yet.</p>
+        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#favoritesModal"
+            (click)="openSettings()">
+            Choose Favorite Teams
+        </button>
+    </div>
+    } @else {
+    @if (scoreboards$ | async; as scoreboards) {
+    @for (board of scoreboards; track board.key) {
+    @if (board.events.length > 0) {
+    <div class="mb-4">
+        <h4 class="mb-3">{{ board.label }}</h4>
+        <div class="row g-3">
+            @for (event of board.events; track event.id) {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 game">
+                    <div class="card-header d-flex justify-content-between align-items-center small text-muted">
+                        <span>{{ event.date | date:'EEE, MMM d, h:mm a' }}</span>
+                        @if (event.status?.type?.state === 'in') {
+                        <span class="badge bg-danger">LIVE</span>
+                        }
+                        @if (event.status?.type?.state === 'post') {
+                        <span>{{ event.status?.type?.shortDetail }}</span>
+                        }
+                    </div>
+                    <div class="card-body">
+                        @for (competitor of getOrderedCompetitors(event); track competitor.id) {
+                        <div class="team-info d-flex justify-content-between align-items-center py-1"
+                            [class.fw-bold]="competitor.winner">
+                            <div class="d-flex align-items-center gap-2">
+                                @if (competitor.team?.logo) {
+                                <img [src]="competitor.team.logo" [alt]="competitor.team.abbreviation" width="24"
+                                    height="24" />
+                                }
+                                <div class="d-flex flex-column team-name align-self-center">
+                                    <span class="d-block team-location">{{ competitor.team?.location }}</span>
+                                    <span class="d-block team-nickname">{{ competitor.team?.name }}</span>
+                                </div>
+                            </div>
+                            @if (event.status?.type?.state !== 'pre') {
+                            <span class="fs-5">{{ competitor.score ?? '-' }}</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                    @if (event?.competitions?.[0]?.notes?.[0]?.headline) {
+                    <div class="card-footer" style="font-size: smaller;">
+                        {{ event?.competitions?.[0]?.notes?.[0]?.headline }}
+                    </div>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+    }
+    }
+    } @else {
+    <p class="text-muted">Loading favorite team scores...</p>
+    }
+    }
+</div>
+
+<!-- Favorite Teams Settings Modal -->
+<div class="modal fade" id="favoritesModal" tabindex="-1" aria-labelledby="favoritesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="favoritesModalLabel">Favorite Teams</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs mb-3" role="tablist">
+                    @for (league of leagues; track league.key) {
+                    <li class="nav-item" role="presentation">
+                        <button type="button" class="nav-link" [class.active]="activeModalLeague === league.key"
+                            (click)="activeModalLeague = league.key">
+                            {{ league.label }}
+                            @if (draftFavorites[league.key].length > 0) {
+                            <span class="badge bg-primary ms-1">{{ draftFavorites[league.key].length }}</span>
+                            }
+                        </button>
+                    </li>
+                    }
+                </ul>
+
+                <div class="row g-2">
+                    @for (team of teamsByLeague()[activeModalLeague]; track team.id) {
+                    <div class="col-12 col-sm-6">
+                        <label class="d-flex align-items-center gap-2 p-2 border rounded cursor-pointer">
+                            <input type="checkbox" class="form-check-input mt-0"
+                                [checked]="isTeamSelected(activeModalLeague, team.id)"
+                                (change)="toggleTeam(activeModalLeague, team.id)" />
+                            @if (team.logos?.[0]?.href) {
+                            <img [src]="team.logos[0].href" [alt]="team.abbreviation" width="20" height="20" />
+                            }
+                            <span class="small">{{ team.displayName }}</span>
+                        </label>
+                    </div>
+                    } @empty {
+                    <p class="text-muted mb-0">Loading teams...</p>
+                    }
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal"
+                    (click)="saveSettings()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
