@@ -1,0 +1,54 @@
+@if (standings$ | async; as data) {
+<div class="container my-4">
+  <h2 class="mb-4">UFL Standings</h2>
+
+  <div class="row justify-content-center g-4">
+    @for (division of getStandingsGroups(data); track division) {
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header fw-semibold">
+          {{ division.name }}
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Team</th>
+                <th class="text-center">W</th>
+                <th class="text-center">L</th>
+                <th class="text-center">PCT</th>
+                <th class="text-center">PF</th>
+                <th class="text-center">PA</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (entry of getSortedEntries(division); track entry) {
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    @if (entry.team?.logos?.[0]?.href) {
+                    <img [src]="entry.team.logos[0].href" [alt]="entry.team.abbreviation" width="20" height="20" />
+                    }
+                    <span>{{ entry.team?.displayName }}</span>
+                  </div>
+                </td>
+                <td class="text-center">{{ getStat(entry, 'wins') }}</td>
+                <td class="text-center">{{ getStat(entry, 'losses') }}</td>
+                <td class="text-center">{{ getStat(entry, 'winPercent') }}</td>
+                <td class="text-center">{{ getStat(entry, 'pointsFor') }}</td>
+                <td class="text-center">{{ getStat(entry, 'pointsAgainst') }}</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+} @else {
+<div class="container my-4">
+  <p class="text-muted">Loading UFL standings...</p>
+</div>
+}

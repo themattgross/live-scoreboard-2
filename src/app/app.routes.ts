@@ -4,6 +4,7 @@ import { MlbComponent } from './mlb/mlb.component';
 import { MlbScoresComponent } from './mlb/mlb-scores/mlb-scores.component';
 import { MlbStandingsComponent } from './mlb/mlb-standings/mlb-standings.component';
 import { UflComponent } from './ufl/ufl.component';
+import { UflStandingsComponent } from './ufl/ufl-standings/ufl-standings.component';
 import { MlsComponent } from './mls/mls.component';
 import { MlsScoresComponent } from './mls/mls-scores/mls-scores.component';
 import { MlsTableComponent } from './mls/mls-table/mls-table.component';
@@ -22,6 +23,7 @@ export const routes: Routes = [
           ]
     },
     { path: 'ufl', component: UflComponent },
+    { path: 'ufl/standings', component: UflStandingsComponent },
     {
         path: 'mls',
         component: MlsComponent,

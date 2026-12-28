@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { combineLatest, forkJoin, interval, Observable, of } from 'rxjs';
-import { catchError, map, startWith, switchMap } from 'rxjs/operators';
+import { EMPTY, forkJoin, Observable, of, timer } from 'rxjs';
+import { catchError, expand, map, switchMap } from 'rxjs/operators';
 import { FavoritesService, FavoriteTeams, LeagueKey } from '../favorites.service';
 import { ScoresService } from '../scores.service';
 import { StandingsService } from '../standings.service';
@@ -56,31 +56,19 @@ export class HomeComponent implements OnInit {
       map(favs => Object.values(favs).some(ids => ids.length > 0))
     );
 
-    this.scoreboards$ = combineLatest([
-      this.favoritesService.favorites$,
-      interval(60 * 1000).pipe(startWith(0))
-    ]).pipe(
-      switchMap(([favorites]) => {
-        const requests = LEAGUES.map(cfg => {
-          const favIds = favorites[cfg.key];
-          if (!favIds.length) {
-            return of({ key: cfg.key, label: cfg.label, events: [] });
-          }
-          return this.fetchLeagueScoreboard(cfg.key).pipe(
-            map(data => ({
-              key: cfg.key,
-              label: cfg.label,
-              events: (data?.events ?? []).filter((event: any) =>
-                event.competitions?.[0]?.competitors?.some((c: any) =>
-                  favIds.includes(String(c.team?.id))
-                )
-              )
-            })),
-            catchError(() => of({ key: cfg.key, label: cfg.label, events: [] }))
-          );
-        });
-        return forkJoin(requests);
-      })
+    this.scoreboards$ = this.favoritesService.favorites$.pipe(
+      switchMap(favorites =>
+        this.fetchFavoriteScoreboards(favorites).pipe(
+          expand(boards => {
+            const hasLiveGame = boards.some(b =>
+              b.events.some(e => e.status?.type?.state === 'in')
+            );
+            return hasLiveGame
+              ? timer(60 * 1000).pipe(switchMap(() => this.fetchFavoriteScoreboards(favorites)))
+              : EMPTY;
+          })
+        )
+      )
     );
 
     this.loadAllTeams();
@@ -126,6 +114,28 @@ export class HomeComponent implements OnInit {
     );
   }
 
+  private fetchFavoriteScoreboards(favorites: FavoriteTeams): Observable<LeagueScoreboard[]> {
+    const requests = LEAGUES.map(cfg => {
+      const favIds = favorites[cfg.key];
+      if (!favIds.length) {
+        return of({ key: cfg.key, label: cfg.label, events: [] });
+      }
+      return this.fetchLeagueScoreboard(cfg.key).pipe(
+        map(data => ({
+          key: cfg.key,
+          label: cfg.label,
+          events: (data?.events ?? []).filter((event: any) =>
+            event.competitions?.[0]?.competitors?.some((c: any) =>
+              favIds.includes(String(c.team?.id))
+            )
+          )
+        })),
+        catchError(() => of({ key: cfg.key, label: cfg.label, events: [] }))
+      );
+    });
+    return forkJoin(requests);
+  }
+
   private fetchLeagueScoreboard(key: LeagueKey): Observable<any> {
     switch (key) {
       case 'mlb':
@@ -149,23 +159,8 @@ export class HomeComponent implements OnInit {
     this.standingsService.getNflStandings().pipe(catchError(() => of(null))).subscribe(data => {
       this.setTeamsFromStandings('nfl', data);
     });
-    this.scoresService.getUfl().pipe(catchError(() => of(null))).subscribe(data => {
-      const teamMap = new Map<string, any>();
-      for (const event of data?.events ?? []) {
-        for (const comp of event.competitions?.[0]?.competitors ?? []) {
-          const team = comp.team;
-          if (team?.id && !teamMap.has(String(team.id))) {
-            teamMap.set(String(team.id), {
-              ...team,
-              logos: team.logos ?? (team.logo ? [{ href: team.logo }] : [])
-            });
-          }
-        }
-      }
-      const sorted = Array.from(teamMap.values()).sort((a, b) =>
-        (a.displayName ?? '').localeCompare(b.displayName ?? '')
-      );
-      this.teamsByLeague.update(current => ({ ...current, ufl: sorted }));
+    this.standingsService.getUflStandings().pipe(catchError(() => of(null))).subscribe(data => {
+      this.setTeamsFromStandings('ufl', data);
     });
   }
 

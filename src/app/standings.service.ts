@@ -43,6 +43,14 @@ export class StandingsService {
     return this.getData(sport, league, params);
   }
 
+  getUflStandings(): Observable<any> {
+    const sport = "football";
+    const league = "ufl";
+    const params = "";
+
+    return this.getData(sport, league, params);
+  }
+
   private getData(sport: string, league: string, params: string): Observable<any> { // Replace 'any' with a specific interface if known
     const apiUrl = `${this.standingsApiUrl}/${sport}/${league}/standings${params}`;
 

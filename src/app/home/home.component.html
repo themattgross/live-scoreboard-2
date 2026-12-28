@@ -60,6 +60,19 @@
                             }
                         </div>
                         }
+                        @if (board.key === 'mlb' && event.status?.type?.state === 'in') {
+                        <div class="d-flex align-items-center justify-content-between pt-2 mt-2 border-top small text-muted">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bases">
+                                    <span class="base third-base" [class.onbase]="event.competitions?.[0]?.situation?.onThird === true"></span>
+                                    <span class="base second-base" [class.onbase]="event.competitions?.[0]?.situation?.onSecond === true"></span>
+                                    <span class="base first-base" [class.onbase]="event.competitions?.[0]?.situation?.onFirst === true"></span>
+                                </div>
+                                <span>{{ event.competitions?.[0]?.situation?.balls ?? 0 }}-{{ event.competitions?.[0]?.situation?.strikes ?? 0 }}</span>
+                            </div>
+                            <span>{{ event.competitions?.[0]?.outsText }}</span>
+                        </div>
+                        }
                     </div>
                     @if (event?.competitions?.[0]?.notes?.[0]?.headline) {
                     <div class="card-footer" style="font-size: smaller;">
