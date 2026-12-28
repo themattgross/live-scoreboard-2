@@ -1,6 +1,5 @@
 <div class="container my-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">My Favorite Teams</h2>
+    <div class="d-flex justify-content-end align-items-center mb-4">
         <button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-2" data-bs-toggle="modal"
             data-bs-target="#favoritesModal" (click)="openSettings()" title="Favorite Teams Settings">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"
@@ -61,14 +60,19 @@
                         </div>
                         }
                         @if (board.key === 'mlb' && event.status?.type?.state === 'in') {
-                        <div class="d-flex align-items-center justify-content-between pt-2 mt-2 border-top small text-muted">
+                        <div
+                            class="d-flex align-items-center justify-content-between pt-2 mt-2 border-top small text-muted">
                             <div class="d-flex align-items-center gap-2">
                                 <div class="bases">
-                                    <span class="base third-base" [class.onbase]="event.competitions?.[0]?.situation?.onThird === true"></span>
-                                    <span class="base second-base" [class.onbase]="event.competitions?.[0]?.situation?.onSecond === true"></span>
-                                    <span class="base first-base" [class.onbase]="event.competitions?.[0]?.situation?.onFirst === true"></span>
+                                    <span class="base third-base"
+                                        [class.onbase]="event.competitions?.[0]?.situation?.onThird === true"></span>
+                                    <span class="base second-base"
+                                        [class.onbase]="event.competitions?.[0]?.situation?.onSecond === true"></span>
+                                    <span class="base first-base"
+                                        [class.onbase]="event.competitions?.[0]?.situation?.onFirst === true"></span>
                                 </div>
-                                <span>{{ event.competitions?.[0]?.situation?.balls ?? 0 }}-{{ event.competitions?.[0]?.situation?.strikes ?? 0 }}</span>
+                                <span>{{ event.competitions?.[0]?.situation?.balls ?? 0 }}-{{
+                                    event.competitions?.[0]?.situation?.strikes ?? 0 }}</span>
                             </div>
                             <span>{{ event.competitions?.[0]?.outsText }}</span>
                         </div>
