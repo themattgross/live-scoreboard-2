@@ -23,6 +23,7 @@ const LEAGUES: LeagueConfig[] = [
   { key: 'mlb', label: 'MLB', sport: 'baseball', league: 'mlb' },
   { key: 'mls', label: 'MLS', sport: 'soccer', league: 'usa.1' },
   { key: 'nfl', label: 'NFL', sport: 'football', league: 'nfl' },
+  { key: 'nhl', label: 'NHL', sport: 'hockey', league: 'nhl' },
   { key: 'ufl', label: 'UFL', sport: 'football', league: 'ufl' }
 ];
 
@@ -38,9 +39,10 @@ export class HomeComponent implements OnInit {
     mlb: [],
     mls: [],
     nfl: [],
+    nhl: [],
     ufl: []
   });
-  draftFavorites: FavoriteTeams = { mlb: [], mls: [], nfl: [], ufl: [] };
+  draftFavorites: FavoriteTeams = { mlb: [], mls: [], nfl: [], nhl: [], ufl: [] };
   activeModalLeague: LeagueKey = 'mlb';
   scoreboards$!: Observable<LeagueScoreboard[]>;
   hasAnyFavorites$!: Observable<boolean>;
@@ -80,6 +82,7 @@ export class HomeComponent implements OnInit {
       mlb: [...current.mlb],
       mls: [...current.mls],
       nfl: [...current.nfl],
+      nhl: [...current.nhl],
       ufl: [...current.ufl]
     };
     if (this.teamsByLeague().mlb.length === 0) {
@@ -144,6 +147,8 @@ export class HomeComponent implements OnInit {
         return this.scoresService.getMls();
       case 'nfl':
         return this.scoresService.getNfl();
+      case 'nhl':
+        return this.scoresService.getNhl();
       case 'ufl':
         return this.scoresService.getUfl();
     }
@@ -158,6 +163,9 @@ export class HomeComponent implements OnInit {
     });
     this.standingsService.getNflStandings().pipe(catchError(() => of(null))).subscribe(data => {
       this.setTeamsFromStandings('nfl', data);
+    });
+    this.standingsService.getNhlStandings().pipe(catchError(() => of(null))).subscribe(data => {
+      this.setTeamsFromStandings('nhl', data);
     });
     this.standingsService.getUflStandings().pipe(catchError(() => of(null))).subscribe(data => {
       this.setTeamsFromStandings('ufl', data);

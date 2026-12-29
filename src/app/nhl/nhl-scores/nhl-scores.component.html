@@ -1,0 +1,133 @@
+@if (scoreboardData$ | async; as data) {
+<div class="container my-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h2 class="mb-0">NHL Scores</h2>
+
+    <div class="d-flex align-items-center gap-2 position-relative">
+      <button class="btn btn-outline-primary btn-sm" (click)="prevDay()" [disabled]="isPrevDisabled">&laquo; Prev</button>
+
+      <div class="position-relative nhl-date-picker">
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="toggleCalendar()">
+          {{ selectedDateDisplay }}
+        </button>
+
+        @if (isCalendarOpen) {
+          <div class="calendar-popover card shadow p-2">
+            <div class="d-flex justify-content-center mb-2">
+              <button
+                type="button"
+                class="btn btn-sm btn-light fw-semibold w-100"
+                (click)="isMonthPickerOpen = !isMonthPickerOpen"
+              >
+                {{ viewMonthLabel }}
+              </button>
+            </div>
+
+            @if (isMonthPickerOpen) {
+              <div class="row g-1">
+                @for (m of seasonMonths; track m.key) {
+                  <div class="col-6">
+                    <button
+                      type="button"
+                      class="btn btn-sm w-100"
+                      [class.btn-primary]="m.key === viewMonth"
+                      [class.btn-outline-secondary]="m.key !== viewMonth"
+                      (click)="selectViewMonth(m.key)"
+                    >
+                      {{ m.label }}
+                    </button>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="calendar-grid text-center small fw-semibold text-muted mb-1">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="calendar-grid">
+                @for (cell of calendarCells; track $index) {
+                  @if (cell === null) {
+                    <span></span>
+                  } @else {
+                    <button
+                      type="button"
+                      class="btn btn-sm p-1"
+                      [class.btn-primary]="viewMonth === selectedMonth && cell === selectedDay"
+                      [class.btn-light]="!(viewMonth === selectedMonth && cell === selectedDay)"
+                      (click)="selectCalendarDay(cell)"
+                    >
+                      {{ cell }}
+                    </button>
+                  }
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <button class="btn btn-outline-primary btn-sm" (click)="nextDay()" [disabled]="isNextDisabled">Next &raquo;</button>
+      <button class="btn btn-secondary btn-sm" (click)="goToToday()" [disabled]="isTodaySelected">Today</button>
+    </div>
+  </div>
+
+  @if (data.events?.length) {
+  <div class="row g-3">
+    @for (event of data.events; track event.id) {
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 game">
+        <div class="card-header d-flex justify-content-between align-items-center small text-muted">
+          <span>{{ event.date | date:'EEE, MMM d, h:mm a' }}</span>
+          @if (event.status?.type?.state === 'in') {
+          <span class="d-flex align-items-center gap-1">
+            <span class="badge bg-danger">LIVE</span>
+            @if (event.status?.period) {
+            <span class="fw-semibold text-dark">
+              P{{ event.status.period }} {{ event.status.displayClock }}
+            </span>
+            }
+          </span>
+          }
+          @if (event.status?.type?.state === 'post') {
+          <span>{{ event.status?.type?.shortDetail }}</span>
+          }
+        </div>
+        <div class="card-body">
+          @for (competitor of getOrderedCompetitors(event); track competitor.id) {
+          <div class="team-info d-flex justify-content-between align-items-center py-1"
+            [class.fw-bold]="competitor.winner">
+            <div class="d-flex align-items-center gap-2">
+              @if (competitor.team?.logo) {
+              <img [src]="competitor.team.logo" [alt]="competitor.team.abbreviation" width="24" height="24" />
+              }
+              <div class="d-flex flex-column team-name align-self-center">
+                <span class="d-block team-location">{{ competitor.team?.location }}</span>
+                <span class="d-block team-nickname">{{ competitor.team?.name }}</span>
+              </div>
+              @if (competitor.records?.[0]?.summary) {
+              <small class="text-muted">({{ competitor.records[0].summary }})</small>
+              }
+            </div>
+            @if (event.status?.type?.state !== 'pre') {
+            <span class="fs-5">{{ competitor.score ?? '-' }}</span>
+            }
+          </div>
+          }
+        </div>
+        @if (event?.competitions?.[0]?.notes?.[0]?.headline) {
+        <div class="card-footer" style="font-size: smaller;">
+          {{ event?.competitions?.[0]?.notes?.[0]?.headline }}
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  } @else {
+  <p class="text-muted">No NHL games scheduled for this date.</p>
+  }
+</div>
+} @else {
+<div class="container my-4">
+  <p class="text-muted">Loading NHL scores...</p>
+</div>
+}

@@ -6,17 +6,17 @@ import { Observable, interval, Subscription, BehaviorSubject } from 'rxjs';
 import { switchMap, startWith, tap, map } from 'rxjs/operators';
 
 @Component({
-    selector: 'app-mls-scores',
-    imports: [CommonModule],
-    templateUrl: './mls-scores.component.html',
-    styleUrl: './mls-scores.component.scss'
+  selector: 'app-mls-scores',
+  imports: [CommonModule],
+  templateUrl: './mls-scores.component.html',
+  styleUrl: './mls-scores.component.scss'
 })
 export class MlsScoresComponent implements OnInit, OnDestroy {
   scoreboardData$!: Observable<any>;
   currentDate: Date = new Date();
   dateSubject: BehaviorSubject<Date> = new BehaviorSubject<Date>(this.currentDate);
 
-  constructor(private scoresService: ScoresService, private favoritesService: FavoritesService) {}
+  constructor(private scoresService: ScoresService, private favoritesService: FavoritesService) { }
 
   ngOnInit() {
     this.scoreboardData$ = this.dateSubject.pipe(

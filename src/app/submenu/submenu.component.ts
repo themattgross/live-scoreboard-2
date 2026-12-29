@@ -29,7 +29,8 @@ export class SubmenuComponent implements OnInit {
       MLB: '/mlb',
       UFL: '/ufl',
       MLS: '/mls',
-      NFL: '/nfl'
+      NFL: '/nfl',
+      NHL: '/nhl'
     };
 
     // Determine which league's submenu should be visible

@@ -2,7 +2,7 @@ import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject } from 'rxjs';
 
-export type LeagueKey = 'mlb' | 'mls' | 'nfl' | 'ufl';
+export type LeagueKey = 'mlb' | 'mls' | 'nfl' | 'nhl' | 'ufl';
 
 export type FavoriteTeams = Record<LeagueKey, string[]>;
 
@@ -12,6 +12,7 @@ const DEFAULT_FAVORITES: FavoriteTeams = {
   mlb: [],
   mls: [],
   nfl: [],
+  nhl: [],
   ufl: []
 };
 
@@ -49,6 +50,7 @@ export class FavoritesService {
       mlb: [...(favorites.mlb || [])],
       mls: [...(favorites.mls || [])],
       nfl: [...(favorites.nfl || [])],
+      nhl: [...(favorites.nhl || [])],
       ufl: [...(favorites.ufl || [])]
     };
     if (this.isBrowser) {
@@ -69,6 +71,7 @@ export class FavoritesService {
         mlb: Array.isArray(parsed.mlb) ? parsed.mlb : [],
         mls: Array.isArray(parsed.mls) ? parsed.mls : [],
         nfl: Array.isArray(parsed.nfl) ? parsed.nfl : [],
+        nhl: Array.isArray(parsed.nhl) ? parsed.nhl : [],
         ufl: Array.isArray(parsed.ufl) ? parsed.ufl : []
       };
     } catch {

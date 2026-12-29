@@ -41,6 +41,13 @@ export class ScoresService {
     return this.http.get<any>(apiUrl);
   }
 
+  getNhl(dateStr?: string): Observable<any> {
+    const sport = "hockey";
+    const league = "nhl";
+
+    return this.getData(sport, league, dateStr);
+  }
+
   getTeams(sport: string, league: string): Observable<any> {
     return this.http.get<any>(`${this.scoreboardApiUrl}/${sport}/${league}/teams?limit=100`);
   }
