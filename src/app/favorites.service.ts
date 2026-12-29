@@ -33,6 +33,17 @@ export class FavoritesService {
     return this.favoritesSubject.value;
   }
 
+  sortEventsByFavorites(events: any[] | undefined, league: LeagueKey): any[] {
+    if (!Array.isArray(events)) return [];
+    const favIds = this.favoritesSubject.value[league] ?? [];
+    if (!favIds.length) return events;
+    const isFav = (event: any) =>
+      event?.competitions?.[0]?.competitors?.some((c: any) =>
+        favIds.includes(String(c.team?.id))
+      ) ?? false;
+    return [...events].sort((a, b) => Number(isFav(b)) - Number(isFav(a)));
+  }
+
   saveFavorites(favorites: FavoriteTeams): void {
     const normalized: FavoriteTeams = {
       mlb: [...(favorites.mlb || [])],

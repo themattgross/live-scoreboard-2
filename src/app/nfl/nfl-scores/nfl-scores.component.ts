@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ScoresService } from '../../scores.service';
+import { FavoritesService } from '../../favorites.service';
 import { BehaviorSubject, Observable, combineLatest, interval } from 'rxjs';
-import { switchMap, startWith, tap } from 'rxjs/operators';
+import { switchMap, startWith, tap, map } from 'rxjs/operators';
 
 @Component({
     selector: 'app-nfl-scores',
@@ -17,7 +18,10 @@ export class NflScoresComponent implements OnInit {
   selectedWeek: number | null = null;
   private weekSubject = new BehaviorSubject<number | null>(null);
 
-  constructor(private scoresService: ScoresService) {}
+  constructor(
+    private scoresService: ScoresService,
+    private favoritesService: FavoritesService
+  ) {}
 
   ngOnInit(): void {
     this.scoreboardData$ = combineLatest([
@@ -29,7 +33,11 @@ export class NflScoresComponent implements OnInit {
         if (this.selectedWeek === null && data?.week?.number) {
           this.selectedWeek = data.week.number;
         }
-      })
+      }),
+      map(data => ({
+        ...data,
+        events: this.favoritesService.sortEventsByFavorites(data?.events, 'nfl')
+      }))
     );
   }
 

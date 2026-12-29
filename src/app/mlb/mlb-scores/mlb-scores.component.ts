@@ -1,8 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ScoresService } from '../../scores.service';
+import { FavoritesService } from '../../favorites.service';
 import { CommonModule } from '@angular/common';
 import { Observable, interval, Subscription, BehaviorSubject, of } from 'rxjs';
-import { switchMap, startWith, tap } from 'rxjs/operators';
+import { switchMap, startWith, tap, map } from 'rxjs/operators';
 
 @Component({
     selector: 'app-mlb-scores',
@@ -15,7 +16,7 @@ export class MlbScoresComponent implements OnInit, OnDestroy {
   currentDate: Date = new Date();
   dateSubject: BehaviorSubject<Date> = new BehaviorSubject<Date>(this.currentDate);
 
-  constructor(private scoresService: ScoresService) { }
+  constructor(private scoresService: ScoresService, private favoritesService: FavoritesService) { }
 
   ngOnInit() {
     this.scoreboardData$ = this.dateSubject.pipe(
@@ -38,6 +39,7 @@ export class MlbScoresComponent implements OnInit, OnDestroy {
         }
       })
     );
+    this.scoreboardData$ = this.scoreboardData$.pipe(map(data => ({ ...data, events: this.favoritesService.sortEventsByFavorites(data?.events, 'mlb') })));
     console.log("MLB Component Initialized.");
   }
 
